@@ -4,7 +4,7 @@
   "task": "Sampling",
   "subtask": "Generation",
   "status": "pointers_only",
-  "caveat": "Only the shape and pharmacophore mode is used here. The protein pocket part was trained on SPINDR but is not used. Molecules above 48 heavy atoms are outside the training range.",
+  "caveat": "Both sets trained the generator, so ligands from the PDB are training data too. Only the shape and pharmacophore mode is used here; the pocket encoder, trained on SPINDR, is not. Molecules above 48 heavy atoms were not in training and give an empty row.",
   "licence_note": "The Zenodo deposit is CC BY 4.0. The original GEOM data are CC0 1.0 and PLINDER is CC BY 4.0; SPINDR's own terms were not checked.",
   "label_origin": "none",
   "negatives": "none",
@@ -43,7 +43,7 @@
       "data_license_basis": "deposit-metadata",
       "evidence": "model/checkpoints/enscond.ckpt is identical to the file on Zenodo (md5 eb0114a7). Paper (arXiv 2609.15077), training section and appendix B.3.",
       "confidence": "high",
-      "note": "Rounded in the paper: 35,000 complexes, 28,000 after removing ligands with QED below 0.3, each used 8 times per epoch."
+      "note": "Rounded in the paper: 35,000 complexes, 28,000 after removing ligands with QED below 0.3, each used 8 times per epoch. n_compounds counts complexes, so the same ligand can appear more than once."
     }
   ],
   "approvals": [
