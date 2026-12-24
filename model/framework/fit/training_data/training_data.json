@@ -1,0 +1,89 @@
+{
+  "eos_id": "eos5j3l",
+  "slug": "enscondflow-shape",
+  "task": "Sampling",
+  "subtask": "Generation",
+  "status": "pointers_only",
+  "caveat": "Only the shape and pharmacophore mode is used here. The protein pocket part was trained on SPINDR but is not used. Molecules above 48 heavy atoms are outside the training range.",
+  "licence_note": "The Zenodo deposit is CC BY 4.0. The original GEOM data are CC0 1.0 and PLINDER is CC BY 4.0; SPINDR's own terms were not checked.",
+  "label_origin": "none",
+  "negatives": "none",
+  "training_subset": "none",
+  "data_match": "none",
+  "libraries": [
+    {
+      "name": "geom-drugs-enscond",
+      "status": "pointer",
+      "dataset_role": "generative-training",
+      "dataset": "GEOM-Drugs with CREST conformers, prepared by the authors (geomdrugs-enscond.tar.gz)",
+      "n_compounds": 300000,
+      "label_type": "none",
+      "reason_code": "too_large",
+      "reason": "14.6 GB archive.",
+      "dataset_url": "https://zenodo.org/records/22485204/files/geomdrugs-enscond.tar.gz",
+      "data_license": "CC-BY-4.0",
+      "data_license_source": "https://doi.org/10.5281/zenodo.22485204",
+      "data_license_basis": "deposit-metadata",
+      "evidence": "model/checkpoints/enscond.ckpt is identical to the file on Zenodo (md5 eb0114a7). Paper (arXiv 2609.15077), training section and appendix B.3.",
+      "confidence": "high",
+      "note": "300,000 is the rounded total in the paper; about 11,000 of them are held out for validation and test. The archive holds the split."
+    },
+    {
+      "name": "spindr-enscond",
+      "status": "pointer",
+      "dataset_role": "generative-training",
+      "dataset": "SPINDR protein-ligand complexes, prepared by the authors (spindr-enscond.tar.gz)",
+      "n_compounds": 28000,
+      "label_type": "none",
+      "reason_code": "public_dataset",
+      "reason": "Public archive of 200 MB, so it is linked.",
+      "dataset_url": "https://zenodo.org/records/22485204/files/spindr-enscond.tar.gz",
+      "data_license": "CC-BY-4.0",
+      "data_license_source": "https://doi.org/10.5281/zenodo.22485204",
+      "data_license_basis": "deposit-metadata",
+      "evidence": "model/checkpoints/enscond.ckpt is identical to the file on Zenodo (md5 eb0114a7). Paper (arXiv 2609.15077), training section and appendix B.3.",
+      "confidence": "high",
+      "note": "Rounded in the paper: 35,000 complexes, 28,000 after removing ligands with QED below 0.3, each used 8 times per epoch."
+    }
+  ],
+  "approvals": [
+    {
+      "gate": "data",
+      "decision": "pointers only",
+      "by": "GemmaTuron",
+      "date": "2026-12-03",
+      "note": "approved in batch review"
+    },
+    {
+      "gate": "mapping",
+      "decision": "ok",
+      "by": "GemmaTuron",
+      "date": "2026-12-03",
+      "note": "approved in batch review"
+    },
+    {
+      "gate": "licence",
+      "decision": "CC-BY-4.0, deposit-metadata",
+      "by": "GemmaTuron",
+      "date": "2026-12-03",
+      "note": "approved in batch review"
+    },
+    {
+      "gate": "bucket",
+      "decision": "public",
+      "by": "GemmaTuron",
+      "date": "2026-12-03"
+    },
+    {
+      "gate": "upload",
+      "decision": "upload and push",
+      "by": "GemmaTuron",
+      "date": "2026-12-03"
+    }
+  ],
+  "migration": {
+    "from": "December 2026 record (training_data.json with provenance table)",
+    "collected": "December 2026",
+    "converted": "2026-12-24"
+  }
+}
